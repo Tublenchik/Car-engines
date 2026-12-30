@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10110f" />
+    <meta
+      name="description"
+      content="Интерактивный каталог автомобильных V-образных двигателей: устройство, характеристики и звуковая симуляция."
+    />
+    <title>V / MOTOR — Атлас V-образных двигателей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="V Motor — на главную">
+        <span class="wordmark-mark">V<span>/</span></span>
+        <span class="wordmark-name">MOTOR<span>ENGINE ATLAS</span></span>
+      </a>
+      <a class="topbar-link" href="#catalog">Каталог <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> ЦИЛИНДРЫ ПОД УГЛОМ</p>
+          <h1>Сила<br />в <span>V.</span></h1>
+          <p class="hero-description">
+            Атлас автомобильных V-образных двигателей. От компактной «четвёрки»
+            до редкого шестнадцатицилиндрового гиганта.
+          </p>
+          <a class="hero-cta" href="#catalog">Исследовать каталог <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация V-образного двигателя">
+          <div class="hero-art-glow"></div>
+          <svg class="hero-engine" viewBox="0 0 600 430" role="img" aria-labelledby="hero-title">
+            <title id="hero-title">Схематичная иллюстрация V-образного двигателя</title>
+            <path class="engine-shadow" d="M111 288 183 134l122 44 92-42 111 63-38 140-118 45-113-32z" />
+            <path class="engine-block" d="m128 271 63-129 116 40 37 90-61 67-113-19z" />
+            <path class="engine-bank" d="m205 132 111 38-36 107-111-39z" />
+            <path class="engine-bank engine-bank-right" d="m324 173 83-42 115 63-40 105-121-28z" />
+            <path class="engine-edge" d="m205 132 111 38-36 107-111-39zM324 173l83-42 115 63-40 105-121-28z" />
+            <path class="engine-cover" d="m218 149 86 29-28 81-86-30z" />
+            <path class="engine-cover engine-cover-right" d="m339 183 65-33 84 46-31 80-89-21z" />
+            <path class="engine-detail" d="m144 275 85 13 45 47m47-167 8 95 111 23m-196-25 67 6 28 38" />
+            <circle class="engine-bolt" cx="223" cy="159" r="4" />
+            <circle class="engine-bolt" cx="289" cy="181" r="4" />
+            <circle class="engine-bolt" cx="201" cy="218" r="4" />
+            <circle class="engine-bolt" cx="272" cy="242" r="4" />
+            <circle class="engine-bolt" cx="357" cy="190" r="4" />
+            <circle class="engine-bolt" cx="427" cy="225" r="4" />
+            <circle class="engine-bolt" cx="337" cy="246" r="4" />
+            <circle class="engine-bolt" cx="402" cy="266" r="4" />
+            <path class="engine-label-line" d="m445 96 63-39" />
+            <text class="engine-label" x="510" y="53">V-БЛОК</text>
+            <path class="engine-label-line" d="m155 337-64 44" />
+            <text class="engine-label" x="35" y="399">КОЛЕНВАЛ</text>
+          </svg>
+          <span class="hero-index">01 — 06 / ФОРМАТЫ</span>
+        </div>
+        <div class="hero-footer"><span>ИНЖЕНЕРНЫЙ СПРАВОЧНИК</span><span>ЛИСТАЙТЕ, ЧТОБЫ ИЗУЧИТЬ ↓</span></div>
+      </section>
+
+      <section class="catalog section-wrap" id="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">АРХИТЕКТУРА И ХАРАКТЕР</p>
+            <h2>Выберите конфигурацию</h2>
+          </div>
+          <p class="section-note">6 КОНФИГУРАЦИЙ <span>·</span> 4–16 ЦИЛИНДРОВ</p>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Поиск двигателя</span>
+            <input id="engine-search" type="search" placeholder="Найти двигатель…" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-list" role="group" aria-label="Фильтр по числу цилиндров">
+            <button class="filter-button is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter-button" data-filter="4" aria-pressed="false">V4</button>
+            <button class="filter-button" data-filter="6" aria-pressed="false">V6</button>
+            <button class="filter-button" data-filter="8" aria-pressed="false">V8</button>
+            <button class="filter-button" data-filter="10" aria-pressed="false">V10</button>
+            <button class="filter-button" data-filter="12" aria-pressed="false">V12</button>
+            <button class="filter-button" data-filter="16" aria-pressed="false">V16</button>
+          </div>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="engine-grid" id="engine-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+      </section>
+
+      <section class="about section-wrap">
+        <div class="about-index">V / 01</div>
+        <div class="about-copy">
+          <p class="eyebrow">ПОЧЕМУ ИМЕННО V?</p>
+          <h2>Два ряда.<br /><span>Один характер.</span></h2>
+          <p>
+            В V-образном двигателе цилиндры расположены в двух блоках под углом
+            друг к другу и работают на общий коленчатый вал. Такая компоновка
+            короче рядной при том же числе цилиндров — поэтому её выбирают для
+            мощных автомобилей, где важны производительность и компактность.
+          </p>
+        </div>
+        <div class="about-stat"><strong>60°–90°</strong><span>ТИПИЧНЫЙ УГОЛ<br />РАЗВАЛА БЛОКОВ</span></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#">
+        <span class="wordmark-mark">V<span>/</span></span>
+        <span class="wordmark-name">MOTOR<span>ENGINE ATLAS</span></span>
+      </a>
+      <p>Справочные данные приведены для конкретных версий двигателей. Параметры могут отличаться в зависимости от года, рынка и настройки.</p>
+      <span class="footer-copy">СОБРАНО ДЛЯ ЛЮБОПЫТНЫХ · 2026</span>
+    </footer>
+  </body>
+</html>

@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#10110f" />
     <meta
       name="description"
-      content="Интерактивный каталог автомобильных V-образных двигателей: устройство, характеристики и звуковая симуляция."
+      content="Интерактивный каталог автомобильных двигателей: рядные и V-образные конфигурации, характеристики и звуковая симуляция."
     />
-    <title>V / MOTOR — Атлас V-образных двигателей</title>
+    <title>Car engines — Атлас автомобильных двигателей</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,9 +20,9 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="#" aria-label="V Motor — на главную">
-        <span class="wordmark-mark">V<span>/</span></span>
-        <span class="wordmark-name">MOTOR<span>ENGINE ATLAS</span></span>
+      <a class="wordmark" href="#" aria-label="Car engines — на главную">
+        <span class="wordmark-mark">C<span>/</span></span>
+        <span class="wordmark-name">CAR ENGINES<span>ENGINE ATLAS</span></span>
       </a>
       <a class="topbar-link" href="#catalog">Каталог <span aria-hidden="true">↘</span></a>
     </header>
@@ -30,11 +30,10 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> ЦИЛИНДРЫ ПОД УГЛОМ</p>
-          <h1>Сила<br />в <span>V.</span></h1>
+          <p class="eyebrow"><span class="status-dot"></span> АТЛАС АВТОМОБИЛЬНЫХ ДВИГАТЕЛЕЙ</p>
+          <h1>Car<br /><span>engines.</span></h1>
           <p class="hero-description">
-            Атлас автомобильных V-образных двигателей. От компактной «четвёрки»
-            до редкого шестнадцатицилиндрового гиганта.
+            Рядные и V-образные моторы — от исторических одноцилиндровых до мощных многолитровых.
           </p>
           <a class="hero-cta" href="#catalog">Исследовать каталог <span aria-hidden="true">↓</span></a>
         </div>
@@ -44,10 +43,10 @@
       <section class="catalog section-wrap" id="catalog">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">АРХИТЕКТУРА И ХАРАКТЕР</p>
-            <h2>Выберите конфигурацию</h2>
+            <p class="eyebrow">КОМПОНОВКА И ХАРАКТЕР</p>
+            <h2>Найдите свой двигатель</h2>
           </div>
-          <p class="section-note">6 КОНФИГУРАЦИЙ <span>·</span> 4–16 ЦИЛИНДРОВ</p>
+          <p class="section-note">РЯДНЫЕ I1–I7 <span>·</span> V4–V16</p>
         </div>
 
         <div class="catalog-tools">
@@ -57,14 +56,37 @@
             <input id="engine-search" type="search" placeholder="Найти двигатель…" autocomplete="off" />
             <kbd>/</kbd>
           </label>
-          <div class="filter-list" role="group" aria-label="Фильтр по числу цилиндров">
-            <button class="filter-button is-active" data-filter="all" aria-pressed="true">Все</button>
-            <button class="filter-button" data-filter="4" aria-pressed="false">V4</button>
-            <button class="filter-button" data-filter="6" aria-pressed="false">V6</button>
-            <button class="filter-button" data-filter="8" aria-pressed="false">V8</button>
-            <button class="filter-button" data-filter="10" aria-pressed="false">V10</button>
-            <button class="filter-button" data-filter="12" aria-pressed="false">V12</button>
-            <button class="filter-button" data-filter="16" aria-pressed="false">V16</button>
+          <div class="filter-list">
+            <label class="filter-control">Компоновка
+              <select id="filter-layout" aria-label="Фильтр по компоновке">
+                <option value="all">Все типы</option>
+                <option value="I">Рядные</option>
+                <option value="V">V-образные</option>
+              </select>
+            </label>
+            <label class="filter-control">Цилиндры
+              <select id="filter-cylinders" aria-label="Фильтр по количеству цилиндров">
+                <option value="all">Любое количество</option>
+                <option value="1">1 цилиндр</option>
+                <option value="2">2 цилиндра</option>
+                <option value="3">3 цилиндра</option>
+                <option value="4">4 цилиндра</option>
+                <option value="5">5 цилиндров</option>
+                <option value="6">6 цилиндров</option>
+                <option value="7">7 цилиндров</option>
+                <option value="8">8 цилиндров</option>
+                <option value="10">10 цилиндров</option>
+                <option value="12">12 цилиндров</option>
+                <option value="16">16 цилиндров</option>
+              </select>
+            </label>
+            <label class="filter-control">Наддув
+              <select id="filter-induction" aria-label="Фильтр по типу наддува">
+                <option value="all">С турбо и без</option>
+                <option value="turbo">С турбо</option>
+                <option value="natural">Без турбо</option>
+              </select>
+            </label>
           </div>
         </div>
 
@@ -76,23 +98,22 @@
       <section class="about section-wrap">
         <div class="about-index">V / 01</div>
         <div class="about-copy">
-          <p class="eyebrow">ПОЧЕМУ ИМЕННО V?</p>
-          <h2>Два ряда.<br /><span>Один характер.</span></h2>
+          <p class="eyebrow">КОМПОНОВКА И НАДДУВ</p>
+          <h2>Разные схемы.<br /><span>Один принцип.</span></h2>
           <p>
-            В V-образном двигателе цилиндры расположены в двух блоках под углом
-            друг к другу и работают на общий коленчатый вал. Такая компоновка
-            короче рядной при том же числе цилиндров — поэтому её выбирают для
-            мощных автомобилей, где важны производительность и компактность.
+            В рядном двигателе цилиндры стоят в один ряд, а в V-образном разделены
+            на два блока. Турбонаддув использует энергию выхлопных газов, чтобы
+            подать в цилиндры больше воздуха; атмосферный мотор обходится без турбины.
           </p>
         </div>
-        <div class="about-stat"><strong>60°–90°</strong><span>ТИПИЧНЫЙ УГОЛ<br />РАЗВАЛА БЛОКОВ</span></div>
+        <div class="about-stat"><strong>1–16</strong><span>ЦИЛИНДРОВ<br />В ЭТОМ КАТАЛОГЕ</span></div>
       </section>
     </main>
 
     <footer class="footer">
       <a class="wordmark" href="#">
-        <span class="wordmark-mark">V<span>/</span></span>
-        <span class="wordmark-name">MOTOR<span>ENGINE ATLAS</span></span>
+        <span class="wordmark-mark">C<span>/</span></span>
+        <span class="wordmark-name">CAR ENGINES<span>ENGINE ATLAS</span></span>
       </a>
       <p>Справочные данные приведены для конкретных версий двигателей. Параметры могут отличаться в зависимости от года, рынка и настройки.</p>
       <span class="footer-copy">СОБРАНО ДЛЯ ЛЮБОПЫТНЫХ · 2026</span>

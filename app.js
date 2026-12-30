@@ -13,6 +13,7 @@ const engines = [
     induction: "Атмосферный, карбюратор",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "Ford Taunus 17M; Saab 95 V4 и Saab 96 V4",
     years: "1962–1981 · семейство Taunus",
     redline: 5000,
   },
@@ -30,6 +31,7 @@ const engines = [
     induction: "Атмосферный, распределённый впрыск",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "Nissan 350Z, Murano и Maxima; Infiniti G35",
     years: "С 2000-х · Nissan 350Z и другие",
     redline: 7000,
   },
@@ -47,6 +49,7 @@ const engines = [
     induction: "Атмосферный, распределённый впрыск",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "Chevrolet Corvette C6; Camaro SS (с МКПП)",
     years: "2008–2013 · Chevrolet Corvette C6",
     redline: 6500,
   },
@@ -64,6 +67,7 @@ const engines = [
     induction: "Атмосферный, индивидуальные дроссели",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "BMW M5 (E60/E61) и M6 (E63/E64)",
     years: "2005–2010 · BMW M5 E60 / M6",
     redline: 8250,
   },
@@ -81,6 +85,7 @@ const engines = [
     induction: "Атмосферный, непосредственный впрыск",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "Ferrari 812 Superfast",
     years: "2017–2020 · Ferrari 812 Superfast",
     redline: 8900,
   },
@@ -98,6 +103,7 @@ const engines = [
     induction: "Атмосферный, карбюратор",
     cooling: "Жидкостное",
     fuel: "Бензин",
+    models: "Cadillac V-16 Series 452 и 452-A",
     years: "1930–1937 · Cadillac V-16",
     redline: 4000,
   },
@@ -174,10 +180,11 @@ function makeCard(engine, index) {
     ["Наддув / впуск", engine.induction],
     ["Охлаждение", engine.cooling],
     ["Топливо", engine.fuel],
-    ["Применение", engine.years],
+    ["Автомобили", engine.models],
+    ["Годы выпуска", engine.years],
   ].map(([label, value]) => specItem(label, value)).join("");
 
-  return `<details class="engine-card" data-cylinders="${engine.cylinders}" data-search="${`${engine.name} ${engine.engine} ${engine.subtitle}`.toLowerCase()}">
+  return `<details class="engine-card" data-cylinders="${engine.cylinders}" data-search="${`${engine.name} ${engine.engine} ${engine.subtitle} ${engine.models}`.toLowerCase()}">
     <summary class="card-summary">
       <span class="card-topline"><span class="card-number">АРХИТЕКТУРА / 0${index + 1}</span><span class="card-type">${engine.cylinders} ЦИЛИНДРОВ</span></span>
       <span class="card-cylinder-art">${miniEngineSvg(engine.cylinders)}</span>
